@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202528">
+  <meta name="description" content="Context Power 首頁 Hero 獨立互動原型：以滑鼠左右移動，可逆推進 CLI 到影片的生成過程。">
+  <title>Context Power｜CLI to Film 互動原型</title>
+  <link rel="preload" href="./assets/coast-film-poster.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="hero" id="hero">
+    <nav class="nav" aria-label="原型導航">
+      <a class="wordmark" href="#hero" aria-label="Context Power 首頁">Context<span>Power</span></a>
+      <div class="nav-links" aria-label="網站區塊">
+        <a href="#services">服務</a><a href="#cases">案例</a><a href="#team">團隊</a><a href="#training">培訓</a><a href="#vi">VI 設計</a><a href="#academy">AIGC 學院</a><a href="#contact">聯繫我們</a>
+      </div>
+      <button class="nav-cta" type="button" data-demo>預約諮詢</button>
+    </nav>
+
+    <section class="hero-grid" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">AI-POWERED CREATIVE SOLUTIONS</p>
+        <h1 id="hero-title"><span>科技賦能脈絡</span><span>重構內容生產力</span></h1>
+        <p class="intro">企業級 AI 創意與視覺解決方案。以國際 4A 級品質標準，將製作週期壓縮至傳統流程的 1/3，成本降低 60% 以上。</p>
+        <div class="hero-actions">
+          <button class="button primary" type="button" data-demo>預約產品演示</button>
+          <button class="button secondary" type="button" data-demo>了解服務</button>
+        </div>
+      </div>
+
+      <div class="experience" id="experience">
+        <div class="scene-heading" aria-hidden="true"><span>COMMAND TO FILM</span><span id="mode-label">LIVE INTERACTION</span></div>
+        <div class="scene" id="scene" tabindex="0" role="group" aria-label="CLI 到影片互動場景。桌面可左右移動滑鼠，或使用左右方向鍵。">
+          <div class="scene-ground" aria-hidden="true"></div>
+          <div class="object-stage" id="object-stage">
+            <div class="glass-panel rear-panel" id="rear-panel" aria-hidden="true">
+              <div class="rear-code">/prompt<br>/shot<br>/edit<br>/render</div>
+              <div class="rear-filmstrip"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="glass-panel front-panel" id="front-panel">
+              <div class="glass-glare" aria-hidden="true"></div>
+              <div class="screen" id="screen">
+                <section class="state cli-state" id="cli-state" aria-label="第一格：CLI 輸入">
+                  <div class="terminal-top"><span>context / create</span><i></i></div>
+                  <div class="terminal-body mono">
+                    <p><b>context</b> create</p>
+                    <p><span class="prompt">&gt;</span> "Hong Kong coastline at dawn"</p>
+                    <p>--format film --ratio 16:9</p>
+                    <p class="received">brief received<span class="cursor">_</span></p>
+                  </div>
+                  <div class="screen-caption mono"><span>INPUT</span><span>00:00</span></div>
+                </section>
+
+                <section class="state structure-state" id="structure-state" aria-label="第二格：製作結構">
+                  <div class="structure-sketch"><img src="./assets/coast-wireframe.webp" alt="海岸場景線稿" width="600" height="360"></div>
+                  <dl class="brief mono">
+                    <div><dt>SCENE</dt><dd>HONG KONG COAST</dd></div>
+                    <div><dt>LIGHT</dt><dd>FIRST LIGHT</dd></div>
+                    <div><dt>CAMERA</dt><dd>SLOW DOLLY</dd></div>
+                    <div><dt>OUTPUT</dt><dd>BRAND FILM</dd></div>
+                  </dl>
+                  <div class="screen-caption mono"><span>STRUCTURE</span><span>BRIEF LOCKED</span></div>
+                </section>
+
+                <section class="state storyboard-state" id="storyboard-state" aria-label="第三格：三鏡分鏡">
+                  <div class="shots" id="shots">
+                    <figure class="shot shot-left"><img src="./assets/coast-film-poster.webp" alt="海岸廣角分鏡" width="600" height="360"><figcaption class="mono">WIDE</figcaption></figure>
+                    <figure class="shot shot-center"><img src="./assets/coast-film-poster.webp" alt="海岸推鏡分鏡" width="600" height="360"><figcaption class="mono">DOLLY</figcaption></figure>
+                    <figure class="shot shot-right"><img src="./assets/coast-film-poster.webp" alt="海浪特寫分鏡" width="600" height="360"><figcaption class="mono">DETAIL</figcaption></figure>
+                  </div>
+                  <div class="screen-caption mono"><span>STORYBOARD</span><span>03 SHOTS</span></div>
+                </section>
+
+                <section class="state composite-state" id="composite-state" aria-label="第四格：合成渲染">
+                  <div class="composite-image">
+                    <img class="wireframe" src="./assets/coast-wireframe.webp" alt="線稿至實景的渲染過程" width="600" height="360">
+                    <img class="resolved" id="resolved" src="./assets/coast-film-poster.webp" alt="" width="600" height="360">
+                    <div class="scan-line" id="scan-line"></div>
+                  </div>
+                  <div class="mini-timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="screen-caption mono"><span>COMPOSITING</span><span id="render-percent">0%</span></div>
+                </section>
+
+                <section class="state film-state" id="film-state" aria-label="第五格：完整影片">
+                  <img class="film-poster" src="./assets/coast-film-poster.webp" alt="黎明海岸品牌影片完成畫面" width="600" height="360">
+                  <video id="film" muted loop playsinline preload="none" poster="./assets/coast-film-poster.webp" aria-label="Context Power 20 秒 Hero 示範影片">
+                    <source src="./assets/hero-film.mp4" type="video/mp4">
+                  </video>
+                  <button class="play-button" id="play-button" type="button" aria-label="播放完成影片"><span aria-hidden="true">▶</span></button>
+                  <div class="film-controls"><span class="play-indicator" aria-hidden="true">▶</span><i></i><span class="mono">FILM / 00:20</span></div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="scene-status" aria-live="polite"><span id="status-index">01</span><span id="status-name">CLI 輸入</span><span class="mono" id="progress-label">0%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline-panel" aria-label="生成進度控制">
+      <div class="timeline-meta"><span id="input-hint">在右側畫面左右移動滑鼠</span><span class="mono">p = <b id="progress-value">0.00</b></span></div>
+      <div class="timeline-track" id="timeline-track" aria-hidden="true"><div id="timeline-fill"></div><i id="timeline-thumb"></i></div>
+      <div class="step-buttons" role="group" aria-label="選擇生成階段">
+        <button type="button" data-progress="0" class="active" aria-pressed="true"><span>01</span>CLI 輸入</button>
+        <button type="button" data-progress="0.3" aria-pressed="false"><span>02</span>製作結構</button>
+        <button type="button" data-progress="0.5" aria-pressed="false"><span>03</span>三鏡分鏡</button>
+        <button type="button" data-progress="0.7" aria-pressed="false"><span>04</span>合成渲染</button>
+        <button type="button" data-progress="1" aria-pressed="false"><span>05</span>完整影片</button>
+      </div>
+      <p class="prototype-note">獨立互動原型，未修改現有官網。方向鍵每次 5%，Home / End 可回到起點或完成態。</p>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
